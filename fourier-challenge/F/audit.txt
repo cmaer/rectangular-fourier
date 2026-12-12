@@ -1,0 +1,12 @@
+ratio (rounded-root proxy, 90-digit SVD) (19, 7, 8, 7) 22.050603757903 22.050603708449028
+ratio (rounded-root proxy, 90-digit SVD) (19, 8, 9, 8) 25.009005189819 25.00900407843676
+ratio (rounded-root proxy, 90-digit SVD) (19, 9, 10, 9) 26.516544033738 26.516541543106623
+small size triples 159 orders 435 representatives 6348153 comparisons 37642871 closest (19, 2, 17, 2) 1.0010990679422567
+fresh size triples 5 orders 11 representatives 373614 comparisons 1075908 closest (37, 4, 5, 2) 1.3796706453946308
+ratio (rounded-root proxy, 90-digit SVD) (47, 4, 5, 4) 10.306797315545 10.30679738854193
+ratio (rounded-root proxy, 90-digit SVD) (53, 4, 5, 4) 10.368930418516 10.368930492187515
+ratio (rounded-root proxy, 90-digit SVD) (59, 4, 5, 4) 10.413253112757 10.41325378375821
+ratio (rounded-root proxy, 90-digit SVD) (61, 4, 5, 4) 10.425227001811 10.425226943376925
+ratio (rounded-root proxy, 90-digit SVD) (67, 4, 5, 4) 10.454981456245 10.454980300928284
+more size triples 17 orders 47 representatives 33146265 comparisons 99932360 closest (23, 5, 7, 2) 1.0651049955313519
+stress 64 tested 62580 skipped 1420 rechecked min ratio 1.0000002468917009

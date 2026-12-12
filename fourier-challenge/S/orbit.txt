@@ -1,0 +1,5 @@
+p=5 necklaces=2 expected=2 ties=2 unresolved=0
+p=13 necklaces=132 expected=132 ties=6 unresolved=0
+p=17 necklaces=1430 expected=1430 ties=2 unresolved=0
+p=29 necklaces=2674440 expected=2674440 ties=6 unresolved=0
+p=37 necklaces=477638700 expected=477638700 ties=2 unresolved=0

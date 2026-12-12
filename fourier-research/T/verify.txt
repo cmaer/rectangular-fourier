@@ -1,0 +1,3 @@
+verified all witnesses in scan.txt
+verified all witnesses in attack.txt
+all cograph products through 90 match the partition formula

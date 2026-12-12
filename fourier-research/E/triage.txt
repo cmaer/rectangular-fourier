@@ -1,0 +1,4 @@
+no clock counterexample through n5
+graphstate 5 [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)] Counter({2: 20, 1: 10, 0: 2})
+no tree counterexample through n6
+clock family 27 5 ['47/54', '119/144', '113/144']

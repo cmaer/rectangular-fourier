@@ -1,0 +1,40 @@
+PASS rank two, direct
+PASS rank three, direct
+PASS rank four, direct
+PASS improved D
+PASS rank 2, induction
+PASS rank 3, induction
+PASS rank 4, induction
+PASS rank 5, induction
+PASS rank six, induction
+delta <= 1/1000000000
+PASS h lower
+PASS Parseval bound
+PASS core diameter
+PASS doubling growth
+PASS Freiman density
+PASS AP diameter and lifts
+PASS averaged distances
+PASS core fraction
+PASS core sine
+PASS core sum of squares
+PASS spread excess
+PASS trimmed gaps
+PASS outliers
+PASS last lifts
+delta <= 1/100000
+PASS h lower
+PASS Parseval bound
+PASS long averaging range
+PASS core diameter
+PASS doubling growth
+PASS Freiman density
+PASS AP diameter and lifts
+PASS averaged distances
+PASS core fraction
+PASS core sine
+PASS core sum of squares
+PASS spread excess
+PASS trimmed gaps
+PASS outliers
+PASS last lifts

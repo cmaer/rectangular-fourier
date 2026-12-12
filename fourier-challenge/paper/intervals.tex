@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.96in,bottom=1in,left=1.04in,right=1.04in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor,graphicx}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{grey}{HTML}{465966}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Do intervals minimize every sum of squared Fourier minors?},pdfauthor={OpenAI ChatGPT, computational research draft}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\scshape\color{grey}Fourier analysis \enspace / \enspace Research preprint}
+\rhead{\small\color{grey}December 2026}
+\renewcommand{\headrulewidth}{.3pt}
+\lfoot{\small\itshape\color{grey}Interval minimization for rectangular Fourier restrictions}
+\rfoot{\small\color{ink}\thepage}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\raggedbottom
+\newcommand{\head}[1]{\par\noindent{\color{teal}\large\bfseries #1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\sub}[1]{\par\medskip\noindent{\color{ink}\bfseries #1.}\enspace\ignorespaces}
+\newcommand{\pg}[1]{\newpage\phantomsection\section{#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\II}{\mathcal I}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem*{conj}{Rectangular Fourier conjecture}
+\newcommand{\file}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\begin{document}
+\thispagestyle{fancy}
+\vspace*{.06in}
+{\noindent\color{ink}\fontsize{25}{29}\selectfont\bfseries Do intervals minimize every sum\\[3pt]of squared Fourier minors?\par}
+\vspace{6pt}
+{\noindent\large\itshape A counterexample for squares and a conjecture for rectangles\par}
+\vspace{10pt}
+{\noindent\small\color{grey}OpenAI ChatGPT \enspace$\cdot$\enspace 11 December 2026 \enspace$\cdot$\enspace AI-generated research draft, unrefereed\par}
+\vspace{12pt}
+\head{Abstract}
+Choose $m$ rows and $n$ columns of the Fourier matrix of prime order. For each $j$, sum the squared absolute values of all $j$-row, $j$-column determinants in that rectangle. We conjecture that for $m<n$ a single choice, consecutive rows and columns, minimizes every sum. Equality of the two sizes matters. A $4\times4$ determinant at prime $67$ has less than a twelfth of the modulus of the consecutive block.
+
+We prove the comparison at every order when the two sets admit compatible lifts whose diameters have product at most half the prime. The proof uses a unitary integral to control the effect of opening a gap. For arbitrary placements we prove order two when $mn/p\le10^{-5}$ and order three for sufficiently large primes at each fixed size. Analytic estimates and finite certificates cover all $3\times n$ cases with $4\le n\le8$. The full conjecture would give an interval inequality for Fourier projections on the real line and a conditional minimum for free-fermion entanglement on a prime cycle.
+
+\section{The question}
+Let $p$ be prime, $\zeta=\exp(2\pi i/p)$, $I_s=\{0,\ldots,s-1\}\subset\F_p$, and
+\[
+ M=M(A,B)=(\zeta^{ab})_{a\in A,b\in B},\qquad
+ E_j(A,B)=\sum_{\substack{X\subseteq A,\ Y\subseteq B\\ |X|=|Y|=j}}
+       |\det M(X,Y)|^2 .
+\]
+An arbitrary ordering in each submatrix gives the same squared modulus.
+\begin{conj}
+For $A,B\subset\F_p$ with $2\le m=|A|<n=|B|<p$,
+\[
+ \boxed{\qquad E_j(A,B)\ \ge\ E_j(I_m,I_n)\qquad(2\le j\le m).\qquad}
+\]
+\end{conj}
+\noindent The benchmark is attained by $A=x+uI_m$ and $B=y+u^{-1}I_n$ for any $u\ne0$. Such pairs will be called reciprocal progressions. No uniqueness claim forms part of the conjecture. At order one the sum is always $mn$. A single strictly smaller value at any allowed order disproves the assertion.
+
+\pg{Why one more column matters}
+A determinant measures the volume spanned by a selection of signals on a selection of sampling sites. Nearby frequencies can be nearly indistinguishable at nearby sites. There is a competing mechanism. Distant frequencies can cancel at carefully chosen sites because the phases are periodic. To separate these effects, start with the strongest simple guess, that even a single square determinant is smallest for intervals.
+
+\sub{The square obstruction}For $p=67$ take
+\[
+ A=\{0,1,3,53\},\qquad B=\{0,6,31,42\}.
+\]
+The following are outward integer enclosures for $2^{56}|\det M|$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Four rows and four columns & Lower endpoint & Upper endpoint\\
+\midrule
+The pair above & 47\,672\,436\,483 & 47\,672\,436\,580\\
+$I_4,I_4$ & 583\,857\,972\,245 & 583\,857\,972\,342\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The upper endpoint in the first row, multiplied by 12, is strictly below the lower endpoint in the second. To reproduce the test, expand the determinant as 24 signed powers of $\zeta$, reduce exponents modulo 67 and round each scaled root coordinate with error below one. For the integer coordinate sums $u,v$ set $w=\lfloor\sqrt{u^2+v^2}\rfloor$. The interval $[w-48,w+49]$ suffices by the triangle inequality. Section~\ref{sec:compute} gives the root bounds. Translating $B$ by $-3$ gives $\{\pm3,\pm28\}$. Complex conjugation then interchanges two pairs of columns, so the translated determinant is real. This explains why cancellation is possible along a single real axis. It does not predict the residual magnitude.
+
+\sub{The next experiment}Add one column to this witness. The old determinant still appears, but it is one of five terms in the order-four sum. Adding a row is equivalent after transposition. For each direction we computed the smallest ratio $E_j/E_j(I_4,I_5)$ over the 63 possible extensions. Values are rounded.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Extension & $j=2$ & $j=3$ & $j=4$\\
+\midrule
+One column &14.374 & 26\,219 & $1.8025\cdot10^9$\\
+One row    &14.136 & 24\,506 & $2.6223\cdot10^8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These are separate minima and may have different extensions. All 378 comparisons have disjoint integer enclosures. On searching \emph{all} $4\times5$ rectangles at this prime, the smallest observed nonidentity ratio at order four was about $10.455$. The particular obstruction is a poor guide to the closest rectangular competitor.
+
+\sub{Which assumptions matter?}Primality prevents exact repetition of phases. At modulus six, rows $\{0,3\}$ and columns $\{0,2,4\}$ give rank one, whereas the interval pair has positive second coefficient. The failure at 67 rules out dropping the unequal-size hypothesis wholesale. It leaves the lower orders of a square as a separate question.
+
+\pg{Equivalent formulations and boundary cases}
+Write $K=p^{-1}MM^*$ and use a subscript $0$ for the interval pair. This positive contraction is the compression to $A$ of the orthogonal projection onto the Fourier modes indexed by $B$. Its trace is $mn/p$. Cauchy--Binet on each principal minor gives
+\begin{equation}\label{eq:poly}
+ \det(I+tK)=\sum_{j=0}^{m} e_j(K)t^j,\qquad e_j(K)=p^{-j}E_j(A,B),
+\end{equation}
+where $E_0=1$ and $e_j$ denotes the elementary symmetric function of the eigenvalues. The conjecture orders the coefficients separately. Testing the polynomial only at positive $t$ loses information. At the final order $E_m=\det(MM^*)$, and $E_2=((mn)^2-\tr((MM^*)^2))/2$.
+
+\sub{Example with two rows}Translation of either index set only multiplies rows or columns by phases. Reciprocal dilation leaves all products unchanged. With two rows normalize $A$ to $\{0,1\}$ to get
+\[
+ E_2=n^2-\abs{\sum_{b\in B}\zeta^b}^{\,2}.
+\]
+A maximizing sum is nonzero, since an interval has nonzero sum. Project onto its own direction. The chosen roots must have the $n$ largest projections, or an exchange increases the projection. They are consecutive, including either possible choice at a boundary tie. This proves the conjecture for $m=2$. For instance at $p=7,n=3$, the minimum is $9-(1+2\cos(2\pi/7))^2$.
+
+\sub{Complement reduction}If $m+n>p$, put $d=m+n-p$. Partition the unitary Fourier matrix into the chosen block $P=M/\sqrt p$ and the other three blocks. If $Q$ is the other block in its block row and $S$ is the diagonally opposite block, then $PP^*=I-QQ^*$ and $S^*S=I-Q^*Q$. The nonzero eigenvalues of $QQ^*$ and $Q^*Q$ agree. Thus
+\[
+ \det(I+tK)=(1+t)^d\det(I+tS^*S).
+\]
+The complementary sizes after transposing are $p-n<p-m$. Complements of intervals are translated intervals. Multiplication by $(1+t)^d$ preserves coefficient inequalities, so $m+n\le p$ suffices. If $p-n=1$, the complementary spectrum is fixed and every pair ties. The argument uses normalized matrices throughout.
+
+\sub{Counting particles}In the determinantal process with the full Fourier projection kernel, the chance of containing a given subset is its principal minor. Summing over subsets of $A$ shows that $e_j(K)=\E\binom{N_A}{j}$, where $N_A$ counts the particles in $A$ \cite{hough}. The conjecture would minimize all these binomial moments simultaneously. In particular, $\Var N_A=2e_2(K)+\tr K-(\tr K)^2$ would be smallest for intervals. This interpretation supplies no ordering of the probabilities of individual counts.
+
+\pg{A local theorem at every order}
+Let $x,y$ be strictly increasing real $j$-tuples, with spans $D_x,D_y$. Write $V(x)=\prod_{r<s}(x_s-x_r)$, $q=j(j-1)/2$ and $\tau>0$.
+\begin{theorem}[Gap monotonicity]\label{th:gap}
+For $j\ge2$ and $\tau D_xD_y\le\pi$, the modulus of $\det(e^{i\tau x_r y_s})$ strictly increases with each successive gap of either tuple while all other gaps are held fixed and the constraint is respected.
+\end{theorem}
+\begin{proof}
+For $j=2$ this is the increase of $2\sin(\tau D_xD_y/2)$. For $j\ge3$ center the two tuples and let $X,Y$ be the resulting traceless diagonal matrices. Centering affects only unit phases. The Harish-Chandra--Itzykson--Zuber integral \cite[eqs.~(11)--(12)]{zuber} gives, with $U$ Haar distributed on the unitary group,
+\begin{equation}\label{eq:hciz}
+ |\det(e^{i\tau x_r y_s})|
+ =\frac{\tau^q V(x)V(y)}{\prod_{\ell=1}^{j-1}\ell!}|H|,
+ \qquad H=\E e^{i\tau Z},\quad Z=\tr(XUYU^*).
+\end{equation}
+Here $\E Z=0$ and $\E Z^2=\tr(X^2)\tr(Y^2)/(j^2-1)$. Indeed the squared moduli in a row of $U$ are uniform on the simplex by normalizing independent complex Gaussians. Their second moments are $2/[j(j+1)]$ on the diagonal and $1/[j(j+1)]$ off it, by simplex integration. A diagonal entry of $UYU^*$ has variance $\tr(Y^2)/[j(j+1)]$. Exchangeability and zero sum fix the off-diagonal covariances at $-1/(j-1)$ times this quantity, giving the identity.
+
+The centered sum of squares of numbers in an interval of width $D$ is at most $jD^2/4$, by comparison with its midpoint. Hence
+\[
+ |H|\ge\Re H\ge1-\tfrac12\tau^2\E Z^2
+ \ge1-\frac{\pi^2j^2}{32(j^2-1)}\ge1-\frac{9\pi^2}{256}.
+\]
+Increase gap $k$ of $x$ by shifting the last $j-k$ points and centering again. Then $\tr((X')^2)=k(j-k)/j$. Differentiation under the integral, Cauchy--Schwarz and the variance identity give
+\[
+ |H'|\le\tau D_y\sqrt{\frac{k(j-k)}{4(j^2-1)}},\qquad
+ (\log V(x))'\ge\frac{k(j-k)}{D_x}.
+\]
+The ratio of these bounds is at most $\pi/8<1-9\pi^2/256$. Therefore the logarithmic derivative of the modulus in \eqref{eq:hciz} is positive. Transpose for $y$.
+\end{proof}
+\sub{Consequence for the conjecture}If after translations and reciprocal dilation there are integer lifts with $\diam A\,\diam B\le p/2$, compress all gaps to one. Each selected gap in each subminor can only decrease. Every global gap is crossed by some minor of any given order $j\ge2$. Thus all comparisons hold, strictly if either lift has an excess gap. This also applies to squares in the specified region.
+
+\pg{A two-set theorem for the second coefficient}
+The local result assumes the sets have compatible integer lifts. At order two we can force these lifts from a hypothetical improvement. The key is to use deletion to control \emph{each} difference, including those involving outliers.
+
+\begin{theorem}\label{th:small}
+For $2\le m\le n$ and $\delta=mn/p\le10^{-5}$ one has $E_2(A,B)\ge E_2(I_m,I_n)$, with equality exactly for reciprocal progressions.
+\end{theorem}
+\noindent The constant is a sufficient value. We make no assertion about its optimality.
+
+\sub{Proof, first step}Write $c(t)=|1-\zeta^t|$ and let $|t|_p$ be distance to zero in integer units modulo $p$. Put $S_s=\sum_{0\le i<j<s}(j-i)^2=s^2(s^2-1)/12$. Expanding the two-row minors gives
+\[
+ Q=E_2(A,B)=\sum_{\{a,a'\}\subset A}\sum_{\{b,b'\}\subset B}
+ c((a-a')(b-b'))^2 .
+\]
+Induct on $m+n$, allowing transposition. The base $m=2$ was proved in Section 3. Let $m\ge3$ and suppose $Q\le E_2(I_m,I_n)$. After any deletion $\delta$ decreases. Subtracting the induction bound for $A\setminus\{a\}$ shows that the contribution $Q_a$ of pairs involving $a$ is at most the contribution of the last interval point. Thus
+\[
+ Q_a\le (2\pi/p)^2S_n\sum_{h=1}^{m-1}h^2\le\pi^2 m^3n^4/(9p^2).
+\]
+Define $L_B(d)^2=1-|n^{-1}\sum_{b\in B}\zeta^{db}|^2$. This is the average of $c(d(b-b'))^2/2$ over ordered pairs. Hence $L_B$ is even and subadditive by the triangle inequality in $\ell^2$. Now $\sum_{x\in A} L_B(a-x)^2=Q_a/n^2$. Average the triangle inequality through $x$ and use Cauchy--Schwarz, then repeat on the other side. With $D=A-A$,
+\begin{equation}\label{eq:dist}
+ L_B(d)\le2\pi\delta/3\quad(d\in D),\qquad
+ L_A(e)\le2\pi\delta/3\quad(e\in B-B).
+\end{equation}
+
+\sub{Small doubling}Here $kD$ denotes a sum of $k$ copies of $D$. For $1\le j\le1024$ take $h=j\lfloor\sqrt3/(2\pi\delta j)\rfloor$. Then $.265<h\delta\le\sqrt3/(2\pi)$. On $hD$ we have $L_B\le1/\sqrt3$. Parseval gives $\sum_d (1-L_B(d)^2)=p/n$, hence $|hD|\le3p/(2n)<p$. Cauchy--Davenport \cite{tao} on $h/j$ copies of $jD$ gives
+\[
+ |jD|\le1+j|hD|/h<1+5.67jm .
+\]
+Some power of two $k$ from 2 through 512 satisfies $|2kD|<2.4|kD|-3$. Otherwise iterating nine times from $|2D|\ge4m-3$ yields $|1024D|-15/7\ge2.4^9(4m-3-15/7)>5.89\cdot1024m$, a contradiction.
+
+\pg{From the large spectrum to integer gaps}
+\sub{Proof of Theorem \ref{th:small}, continued}We have $|X|<p/35$ for $X=kD$. By Freiman's $2.4$ theorem \cite{freiman}, $X$ lies in an arithmetic progression of length $\ell\le|2X|-|X|+1\le1.4|X|-2<9km$. Dilate $A$ and reciprocally dilate $B$ to give the progression step one. It contains zero. For every $d\in D$, the multiples $0,d,\ldots,kd$ lie in $X$. Their centered representatives therefore advance by the same integer, since $2\ell<p/2$. This yields $|d|_p<9m$. Fixing an origin and taking centered differences lifts $A$ to diameter less than $9m$, as $18m<p/2$.
+
+Let $T=\lceil3km/4\rceil$. Since $|X|\ge k(2m-2)+1$, we have $2|X|-\ell\ge .6|X|+2>T$. Therefore $X$ meets $X+s$ for every $1\le s\le T$. Such $s$ belong to $X-X=2kD$, giving $L_B(s)<5k\delta$ by \eqref{eq:dist}.
+
+\sub{Most columns are close}For $y\in\R/\Z$, with $\|y\|$ distance to the nearest integer,
+\begin{equation}\label{eq:avg}
+ J_t(y)=t^{-1}\sum_{s=1}^t\sin^2(\pi sy)
+ \ \ge\ (4/81)\min(1,t^2\|y\|^2).
+\end{equation}
+For $t=1$ use the chord bound. For $t\ge2$ and $\|y\|\le1/t$, retain the first $\lfloor t/2\rfloor\ge t/3$ terms and use $|\sin(\pi sy)|\ge2s\|y\|$. Otherwise the geometric sum has modulus at most $1/(2\|y\|)\le t/2$, giving $J_t\ge1/4$.
+
+For independent uniform $b,b'\in B$, the expectation of $J_T((b-b')/p)$ is at most $25k^2\delta^2/2$. If $|b-b'|_p>200n$, then $T|b-b'|_p/p>150k\delta$, with $150k\delta\le.768$. By \eqref{eq:avg} this event has probability at most $.01125$. Some anchor $b'$ therefore gives a subset $B_0$ of size $n_0\ge.988n$ in a lifted interval of diameter $400n$.
+
+\sub{Removing all outliers}For integer lifts put $S(A)=\sum_{a<a'}(a-a')^2$. Products of differences on $A,B_0$ have magnitude at most $.036p$, where the chord is at least $.997$ times its linear approximation by Taylor's inequality. Since $S(B_0)\ge S_{n_0}\ge.949 S_n$ by the formula for $S_s$, comparison gives $.997^2 S(A)S(B_0)\le S_m S_n$, so $S(A)\le1.065 S_m$. If $g_i$ are the consecutive gaps of $A$ minus one, expansion gives
+\[
+ .065 S_m\ge S(A)-S_m\ge m\sum_{i=1}^{m-1}i(m-i)g_i .
+\]
+Trim $\lfloor m/8\rfloor$ points at each end. The remaining excess gaps sum to less than $.05m$, since $i(m-i)\ge7m^2/64$ there. At least $3m/4$ points remain, so intersection with a translate gives at least $m/5$ pairs at each distance $1,\ldots,t=\lfloor m/2\rfloor$. For every $e\in B-B$ we now have $(2\pi\delta/3)^2\ge L_A(e)^2\ge(4t/5m)J_t(e/p)$. Equation \eqref{eq:avg} gives $t|e|_p/p\le19\delta$, hence $|e|_p\le57n$. Lift $B$ as above. The product of spans is at most $513mn<p/2$, and Theorem~\ref{th:gap} finishes the induction. \hfill$\square$
+
+\pg{Lifting three-row determinants}
+\begingroup\setlength{\parskip}{2pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+Write $S_j(s)=\sum_{X\subset I_s,\,|X|=j}V(X)^2$, so $S_2(s)=S_s$. With $q=\binom j2$ put
+\[
+ C_j=\frac{(2\pi)^q\sqrt{S_j(m)S_j(n)}}{\prod_{\ell=1}^{j-1}\ell!}.
+\]
+Equation \eqref{eq:hciz} and $|H|\le1$ imply $E_j(I_m,I_n)\le C_j^2/p^{2q}$ without a diameter assumption.
+
+\sub{An integer lift}Let $r$ denote the signed least residue of an edge product $(a-a')(b-b')$. Put $M_*=\max|r|$. If $3M_*<p$, edge sums around every triangle vanish over the integers, since they vanish modulo $p$. Consequently all the products are mixed differences of the anchored matrix $R_{ij}=[(a_i-a_0)(b_j-b_0)]_p$, where brackets indicate signed residues. If $R$ has rational rank one, factor it as $uv^\top$ over the integers by taking a primitive generator of its column line and using B\'ezout. Both vectors have distinct entries and their spans have product $M_*$. Modulo $p$ the two rank-one factorizations differ by reciprocal scalars. This gives the lifts needed in Theorem~\ref{th:gap}.
+
+\begin{theorem}\label{th:three}
+For $3\le m\le n$, write $K_3=C_3/32$. If $p>6\sqrt{K_3}$, then $E_3(A,B)\ge E_3(I_m,I_n)$, with equality exactly for reciprocal progressions.
+\end{theorem}
+\begin{proof}
+Assume the reverse weak inequality, so each three-row, three-column determinant has modulus at most $32K_3/p^3$. On any such block form a $3\times3$ array $T$ of signed residues between the cyclically oriented edges of the two triples. Every matching product in $T$ has modulus at most $K_3$. Indeed, choosing an anchor vertex in each triple makes the Fourier determinant, up to phase and sign,
+\[
+ D=(e^{i\tau a}-1)(e^{i\tau d}-1)-(e^{i\tau b}-1)(e^{i\tau c}-1),
+ \qquad \tau=2\pi/p ,
+\]
+where $a,b,c,d$ are the four anchored products in row order. The angle between the terms modulo $\pi$ is $\pi(a+d-b-c)/p$ modulo $\pi$. The integer $a+d-b-c$ is congruent to the remaining edge product $r$ up to sign, so the absolute sine is at least $2|r|/p$. Projection perpendicular to the second term and the chord bound give $|D|\ge32|adr|/p^3$. Exchange the terms and vary anchors to cover every matching.
+
+Let $L=\max|T_{ij}|$. In the row and the column through a maximum there is in each case another entry of magnitude at least $L/2$ by the circular triangle inequality. These two entries extend to a matching whose third factor is at least one. Thus $L\le2\sqrt{K_3}$, so $3M_*<p$ and all row and column sums of $T$ vanish as integers.
+
+Choose anchors opposite an entry of magnitude $L$. Then $|ad|,|bc|\le K_3/L$. Put $F(a)=\int_0^1e^{i\tau at}\dd t$. By $1-\cos x\le x^2/2$,
+\[
+ |1-\Re(F(a)F(d))|\le
+ \frac{\tau^2}{2}\int_0^1\!\!\int_0^1(at+du)^2\dd t\dd u
+ \le\frac{7}{12}\tau^2 L^2 .
+\]
+Divide $D$ by $-\tau^2$ and take real parts. This proves
+\[
+ |ad-bc|\le\frac{8K_3}{\pi^2p}+\frac76\tau^2 LK_3
+ \le\frac{8K_3}{\pi^2p}+\frac{28\pi^2 K_3^{3/2}}{3p^2}<p.
+\]
+For the last inequality divide by $p$ and use $8/(36\pi^2)+28\pi^2/(3\cdot216)<1$. Thus $ad-bc$, divisible by $p$, vanishes. It is a cofactor of $T$ up to sign. Since $T$ has zero row and column sums, all its cofactors agree up to sign. Varying the triples gives rank one for $R$. Apply the lift and Theorem~\ref{th:gap}.
+\end{proof}
+
+\endgroup
+\pg{Small three-row rectangles}
+\sub{Second-coefficient bound}Take $m=3$ and suppose $E_2\le E_2(I_3,I_n)$. The chord bound gives $\sum r^2\le C_2^2/16$, summed over unordered edge pairs. For a fixed row edge the squared circular separations of the $n$ columns sum to at least $n/2$ times any one squared separation. To see this, use the triangle inequality through each third column and $x^2+y^2\ge(x+y)^2/2$. Applying the row version as well gives $M_*\le R_2=C_2/(2\sqrt{3n})$.
+
+For $p>3R_2$, omit the zero row of the anchored matrix and view its columns as $n$ distinct planar points. Their squared distances for the form $Q(x,y)=x^2+y^2+(x-y)^2$ sum to $\sum r^2$. If noncollinear, they determine at least $\binom{n-1}{2}$ noncollinear triples. Start with one triangle. Each new point sees $k$ earlier points on at least two lines through it, giving at least $k-1$ new triangles. Each triangle has area at least $p/2$ by divisibility of its edge determinant. Applying the square root of the form scales area by $\sqrt3$. The sum of the three squared side lengths is therefore at least $6p$ by the inequality $\sum s_i^2\ge4\sqrt3\,\mathrm{area}$, which follows by squaring and using Heron's formula. Each pair occurs at most $n-2$ times. Thus $\sum r^2\ge3(n-1)p$.
+
+It follows that for $p>\max(3R_2,C_2^2/[48(n-1)])$ the points are collinear. They include the origin, so $R$ has rank one. Theorem~\ref{th:gap} again gives the comparison and rigidity. For each fixed $n$ these two arguments leave only finitely many primes at orders two and three.
+\begin{theorem}[Computer-assisted]\label{th:34}
+The rectangular conjecture holds for every prime $p>n$ when $m=3$ and $4\le n\le8$. For $p>n+1$, equality at either order requires reciprocal progressions. When $p=n+1$, every pair ties.
+\end{theorem}
+\begin{proof}
+For $p=n+1$ use Section 3. At or above each displayed cutoff both the preceding estimate and Theorem~\ref{th:three} apply. In the table $S_3(n)$ sums the squared products of the three pairwise differences over triples from $I_n$. Here $C_2^2=24\pi^2 S_n$ and $C_3=(2\pi)^3\sqrt{S_3(n)}$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $S_n$ & $S_3(n)$ & Cutoff & Primes below cutoff$^\dagger$ & Largest checked\\
+\midrule
+4 &20&80&50&12&47\\
+5 &50&700&86&20&83\\
+6 &105&3\,920&133&28&131\\
+7 &196&16\,464&190&38&181\\
+8 &336&56\,448&258&51&257\\
+\bottomrule
+\end{tabular}\\[3pt]
+{\footnotesize $^\dagger$Only primes strictly exceeding $n+1$ are included.}
+\end{center}
+\noindent The finite computations in Section~\ref{sec:compute} verify both orders, including rigidity, for these remaining primes. They complete the reduction.
+\end{proof}
+
+\pg{Finite verification and error bounds}\label{sec:compute}
+\sub{Direct three-row check}Normalize the rows to $0,1,a$ by translating and dilating, compensating on the columns. For $n=4$, translate a column to zero and enumerate all triples of other columns. This gives $(p-2)\binom{p-1}{3}$ tests per prime. For $5\le n\le8$ retain the smallest third row label over the six ordered anchor pairs. Translate the column set to begin at a smallest positive cyclic gap $h$, with labels $0,h$. If the partial column list has length $s$ and last label $b$, its next label lies in $[b+h,p-(n-s)h]$. This accounts for the final gap back to zero. Every orbit has a representative.
+
+For each new column add the contributions of its pairs and triples. With $c$ as in Section 5, a column separation $d$ contributes $c(d)^2+c(ad)^2+c((a-1)d)^2$ at order two. A column triple translated to $0,b,c'$ contributes at order three the squared modulus of
+\[
+ \zeta^{b+ac'}-\zeta^{c'+ab}-\zeta^b-\zeta^{ac'}+\zeta^{c'}+\zeta^{ab}.
+\]
+All contributions are nonnegative. Prune only if both partial sums already strictly exceed the respective full interval sums after error allowances. At a surviving leaf check that both estimates are within tolerance and verify exact reciprocal progression structure by enumerating steps in the field. Failure of any check aborts the computation.
+
+\sub{Enclosures}The scripts use integer approximations to the real and imaginary parts of $Q_0\zeta^s$, $Q_0=10^{20}$, each with error below one. They bound $\pi$ by Machin's formula $16\arctan(1/5)-4\arctan(1/239)$ using 24 alternating terms and the next term. On signed arguments, the degree-40 exponential Taylor error is at most $4^{41}/41!$. The scripts check phase, truncation and rounding errors by rational arithmetic. One order-two term evaluated from the three cosines has error at most 6 in units of $Q_0^{-1}$. A triple has component errors below 6 and scaled exact component magnitudes at most $6Q_0$, so its squared-norm error is at most $144Q_0+72$ in units of $Q_0^{-2}$. For differences against the reference, the respective tolerances are $12\binom n2$ and $300Q_0\binom n3$ in these units.
+
+\sub{Observed counts}The direct scripts \file{R/check34.py} and \file{R/check3n.py} cover the table in Theorem~\ref{th:34}. The former checked 2,053,404 normalized pairs, with 144 exact ties. The latter visited 7,324,936 candidate extensions across 137 prime-size cases, with 805 terminal ties. Extensions include partial sets. Both checks were rerun from source and reproduced the stored tables. Their correctness relies on the short enumerators and bounds above. There is no proof-assistant certification.
+
+\sub{A separate root implementation}The square witness and the larger scan use \file{S/roots.py}. This time 26 terms enclose each arctangent, $\pi$ is approximated within $2^{-90}$, and the degree-47 exponential remainder is at most $4^{48}/48!<2^{-100}$. Rounding at scale $2^{56}$ keeps the total error below one in each coordinate. The witness script uses the signed expansion independently of the optimized square search.
+
+\pg{A larger search with certified signs}
+\sub{Design}An initial square search through prime 19 motivated a locked prediction. Its primary tests passed. A wider search then found the reversal at 67. After a rectangular pilot at selected sizes through prime 31, we recorded the replacement prediction and five fresh size triples before computing the validation results. Local SHA-256 digests document the text of each lock. They supply no external timestamp. The pilot and all earlier square calculations are excluded from the fresh count.
+
+\sub{Exhaustion}Use one representative of each affine orbit on each side. Each orbit of a set of size $s$ has a representative containing 0 and 1, obtained by normalizing an ordered pair. If there are $b$ distinct normalized images, the orbit contains $bp(p-1)/(s(s-1))$ subsets, by counting incidences with ordered pairs. The generator checks the sum against $\binom ps$. For sizes above $p/2$ use complements. Trying every remaining dilation $h=1,\ldots,(p-1)/2$ on the second side suffices because reflection conjugates the matrix. Stabilizers can produce duplicates.
+
+\sub{Sign test}Work in $\Z[z]/(z^p-1)$ with $G_{aa'}=\sum_{b\in B}z^{(a-a')b}$. Starting at $F_0=I$, compute
+\[
+ c_k=\tr(GF_{k-1})/k,\qquad F_k=c_kI-GF_{k-1}.
+\]
+These are the coefficients of $\det(I+tG)$ and $\operatorname{adj}(I+tG)$, respectively, by formal differentiation and the adjugate identity. Each division is checked coefficient by coefficient. For a dilation substitute $z^h$ in $c_k$ and subtract the interval polynomial to obtain coefficients $v_s$. If the rounded cosine dot product exceeds $\sum_s|v_s|$, the real difference is strictly positive. A zero vector proves equality. Any other result is flagged. The reported ratios are estimates. Only the integer test decides the signs.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Suite & Size triples & Representative pairs & Order comparisons\\
+\midrule
+All reduced sizes through 19 &159 &6\,348\,153&37\,642\,871\\
+Fresh validation &5&373\,614&1\,075\,908\\
+Additional searches &17&33\,146\,265&99\,932\,360\\
+\midrule
+Total &181&39\,868\,032&138\,651\,139\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The fresh triples were $3\times4$ at $37,41,43,47$ and $4\times5$ at 37. The supplementary sizes are listed in \file{F/more.csv}. Every comparison either certified a strict increase or had identical coefficients. No sign was unresolved. Together with the complement reduction this proves the finite assertion for all primes through 19. The smallest nonidentity ratio in the fresh suite was about $1.37967$, at $(37,4,5,2)$. We reevaluated the witness selected by each nonidentity minimum at 90 decimal digits. Cancellation changes some displayed ratios in the seventh significant digit. This does not affect the sign certificates.
+
+\sub{Integer ranges}In the supplied runs $m\le9$. The $\ell^1$ norm of a coefficient of the adjugate at degree $k$ is at most $\binom{m-1}{k}k!n^k$, by expanding the corresponding minor. Multiplication by $G$ costs at most $mn$ in this norm and the trace costs another factor $m$. On the actual size triples these bounds fit signed 64-bit integers. The cosine dot product uses signed 128-bit accumulation. The executable checks divisibility and coverage. Reproduction commands and the data schema are in \file{F/README.md}.
+
+\pg{Consequences on the real line and on a cycle}
+\sub{A continuous consequence}For measurable $X,Y\subset\R$ of finite positive measure let $X^*,Y^*$ be intervals of the same measures. Define
+\[
+ \mathcal E_j(X,Y)=\frac1{(j!)^2}\int_{X^j}\int_{Y^j}
+ \left|\det(e^{2\pi i x_r y_s})_{r,s=1}^j\right|^2\dd y\dd x .
+\]
+This is the squared Hilbert--Schmidt norm of the $j$th exterior power of the restricted Fourier map. Indeed the kernel on antisymmetric functions, extended by zero on their orthogonal complement, is the determinant divided by $j!$, by antisymmetrizing the tensor power.
+\begin{prop}
+The rectangular conjecture implies $\mathcal E_j(X,Y)\ge\mathcal E_j(X^*,Y^*)$ for every $j\ge2$. This holds unconditionally for $j=2$ when $|X||Y|\le10^{-5}$, and for all $j$ when the two sets lie in intervals with product of lengths strictly below $1/2$.
+\end{prop}
+\begin{proof}
+First take bounded finite unions of intervals. Sample both sets on the grid $p^{-1/2}\Z$ along increasing primes. Reduce grid indices modulo $p$, which is injective within each bounded set eventually. The kernel matches the finite Fourier entries. Thus $p^{-j}E_j$ converges to $\mathcal E_j$ by Riemann sums, since repeated indices contribute zero and independent permutations contribute $(j!)^2$. The reference pair converges to the interval value. If counts coincide, delete one point on one side. The change is $O_j(p^{-1/2})$ for fixed bounded sets by Hadamard's bound and counting affected terms. Transposition permits either order of the sizes.
+
+For arbitrary sets, approximate in measure by bounded finite unions of intervals. The integrand is bounded by $j^j$, and the measure of the symmetric difference of the product domains tends to zero. For order two use Theorem~\ref{th:small} directly at strict inequality and approximate the endpoint by smaller measures. Under the span restriction use Theorem~\ref{th:gap}, choosing approximations within the bounding intervals.
+\end{proof}
+
+\sub{Free fermions}The conjecture gives $\det(I+tK)\ge\det(I+tK_0)$ for $t\ge0$. Integrate the logarithmic difference against $\dd t/t^2$. The traces agree, and integration by parts gives
+\[
+ \int_0^\infty\frac{\log(1+tx)-x\log(1+t)}{t^2}\dd t=-x\log x,\qquad 0\le x\le1 .
+\]
+Thus $\tr(-K\log K)$ is minimized by intervals, with $0\log0=0$. If $m+n\ne p$, the same comparison applies to $I-K$ by complementing the columns, transposing and padding by zero eigenvalues when needed. A one-column complement has fixed spectrum. Adding gives the minimum von Neumann entanglement entropy of the corresponding free-fermion state \cite{carrasco}. At $m+n=p$ the complementary comparison is square and the argument stops. The supplement \file{E/renyi.md} derives the conditional extension to R\'enyi orders between zero and one.
+
+\pg{Limits, failed arguments and next tests}
+\sub{Prior work}Chebotar\"ev's nonvanishing theorem gives a sharp support uncertainty principle \cite{tao}. It supplies no minimizer of the magnitude. A numerical essay asks about the smallest square minor \cite{matpic}. With one consecutive side, a square determinant is a Vandermonde product \cite{shah}. At two intervals its modulus is $\prod_{d=1}^{k-1}(2\sin(\pi d/p))^{k-d}$. Even if this were a lower bound for every constituent minor, summing the bound would generally fall short of the target.
+
+Kleme\v{s} \cite{klemes} proposes a related comparison for Toeplitz matrices formed from coefficient autocorrelations. Here two subsets vary and the Gram entries are Fourier sums. Sra studies the comparison order itself \cite{sra}. Time--band concentration \cite{ds} concerns a leading singular value. Carrasco et al.\ \cite{carrasco} establish free-fermion position--momentum duality. A targeted search found no identical rectangular statement. Priority is unverified.
+
+\sub{Failed arguments}Sorting difference counts and Fourier intensities loses their alignment. Even a one-sided majorization fails. At $p=11$ for $B=\{0,1,4,5\}$ the three largest values of $|\sum_{b\in B}\zeta^{db}|^2$ over $1\le d\le5$ sum to about $0.152$ more than for $I_4$. Galois partial products fail at $p=13$ in \file{F/side.py}. At order four the anchored determinant has six terms that the two-term angle estimate cannot separate. Small fourth coefficients do not give the second-order bound required by our deletion argument.
+
+\sub{Adversarial sampling}A seeded search generated 64,000 pairs, including symmetric sets, split blocks, perturbed intervals, modular grids and random subsets at $p=37,67,101,211$. Excluding 1,420 reciprocal pairs left 62,580 trials with no numerical reversal. We checked the closest selected ratio per configuration at 90 digits. The smallest was about $1.000000247$. These biased trials carry no confidence level. Floating-point screening can miss a near reversal.
+
+\par\medskip\noindent\includegraphics[width=\linewidth]{comparison.pdf}\par
+{\footnotesize\noindent\textbf{Figure 1.} Smallest computed order-four ratios away from the interval pair for each displayed prime. The vertical scale is logarithmic. Squaring the determinant ratio from Section 2 gives the point below one at 67. Each series uses its own interval reference. Data from \file{S/fast.txt} and \file{F/fresh.csv}, \file{F/more.csv}.\par}
+\sub{Open problems}Can the second coefficient be ordered at every density? Can small $E_4$ on four rows and five columns force compatible lifts, or can several signed minors cancel together? Does the real-line inequality survive even if the finite one fails? A strict continuous reversal would produce finite failures for arbitrarily large primes by the sampling proof. A finite reversal would leave the continuous question undecided. These are separate targets for independent verification.
+
+\newpage
+\section*{Research record}
+\noindent This draft resulted from a multi-agent investigation. The statement changed after the square counterexample. Supporting arguments were checked within that investigation. They still require external review. In particular the finite results depend on correct implementation of the enumeration, arithmetic enclosures and pruning rules.
+
+The research archive includes the search journal, rejected hypotheses, competing conjectures, source code, prediction records, machine-readable results and checksums. The companion challenge contains a minimal independent solver brief, the evidence needed to audit this paper and a verifier for proposed counterexamples. The general conjecture is unresolved here. The finite checks do not measure the probability of its truth. The numbers in Sections 8--10 can be checked using the commands in the archive.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength\itemsep{5pt}
+\bibitem{carrasco} J. A. Carrasco, F. Finkel, A. Gonz\'alez-L\'opez and P. Tempesta.
+A duality principle for the multi-block entanglement entropy of free fermion systems.
+\emph{Scientific Reports} 7 (2017), 11206. \doi{10.1038/s41598-017-09550-1}.
+\bibitem{ds} D. L. Donoho and P. B. Stark.
+Uncertainty principles and signal recovery. \emph{SIAM Journal on Applied Mathematics} 49 (1989), 906--931. \doi{10.1137/0149053}.
+\bibitem{hough} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag.
+Determinantal processes and independence. \emph{Probability Surveys} 3 (2006), 206--229. \arxiv{math/0503110}.
+\bibitem{klemes} I. Kleme\v{s}.
+Finite Toeplitz matrices and sharp Littlewood conjectures.
+\emph{Algebra i Analiz} 13 (2001), no.~1, 39--59. English translation in \emph{St. Petersburg Mathematical Journal} 13 (2002), 27--40. \href{https://www.mathnet.ru/eng/aa919}{Math-Net.Ru aa919}.
+\bibitem{freiman} V. F. Lev and I. D. Shkredov.
+Small doubling in prime-order groups: From 2.4 to 2.6. \emph{Journal of Number Theory} 217 (2020), 278--291. See Theorem 2 for Freiman's result. \doi{10.1016/j.jnt.2020.05.009}.
+\bibitem{matpic} Matpic. \href{https://www.matpic.com/essays/a-prime-leaves-no-room-for-a-comb/}{A prime leaves no room for a comb}. Online expository essay, Figure 6 and ensuing discussion. Consulted December 2026.
+\bibitem{shah} R. Shah and J. Urschel.
+On the exponential rate of the condition number of Fourier submatrices and Vandermonde matrices. Preprint (2026), Lemma 2.6. \arxiv{2604.15135}.
+\bibitem{sra} S. Sra. Logarithmic inequalities under an elementary symmetric polynomial dominance order. Preprint, revised 2017. \arxiv{1509.05902}.
+\bibitem{tao} T. Tao.
+An uncertainty principle for cyclic groups of prime order. \emph{Mathematical Research Letters} 12 (2005), 121--127. \arxiv{math/0308286}.
+\bibitem{zuber} J.-B. Zuber.
+Horn's problem and Harish-Chandra's integrals. Probability density functions.
+\emph{Annales de l'Institut Henri Poincar\'e D} 5 (2018), 309--338.
+\doi{10.4171/AIHPD/56}.
+\end{thebibliography}
+\endgroup
+\end{document}

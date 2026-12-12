@@ -1,0 +1,4 @@
+S2 d(1) exceeds 1047913890 /1e9
+S5 signed difference vector [0, 1, 3, -1, -1, -1, -1, 1, -1, -1, 1, -1, -1, -1, -1, 3, 1] trace cube -816
+S5 relaxed 37 ceiling 413208985587875227 /2^56 trace cube -17760
+S5 relaxed 41 ceiling 446275603280502329 /2^56 trace cube -25584

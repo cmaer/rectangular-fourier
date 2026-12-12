@@ -1,0 +1,4 @@
+pairs 19958242 minima verified 5
+reflection 8361600 minima verified 8
+diameter 11 literal enumeration 259826 equality 210
+selected periodic lifts verified

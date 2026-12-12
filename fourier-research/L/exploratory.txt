@@ -1,0 +1,21 @@
+7 3 no failure
+11 3 no failure
+11 4 [0, 1, 4, 5] 3 0.152045 exceeds interval for top t terms
+11 5 [0, 3, 4, 7, 9] 4 0.263783 exceeds interval for top t terms
+13 3 no failure
+13 4 [0, 1, 8, 9] 4 0.199363 exceeds interval for top t terms
+13 5 [0, 2, 4, 8, 9] 3 0.514863 exceeds interval for top t terms
+13 6 [0, 2, 6, 7, 8, 9] 4 0.380193 exceeds interval for top t terms
+17 3 no failure
+17 4 [0, 2, 9, 11] 4 0.794339 exceeds interval for top t terms
+17 5 [0, 2, 6, 11, 15] 5 0.396044 exceeds interval for top t terms
+17 6 [0, 4, 6, 9, 11, 15] 4 0.245664 exceeds interval for top t terms
+17 7 [0, 2, 4, 6, 10, 11, 15] 3 0.877237 exceeds interval for top t terms
+17 8 [0, 2, 4, 6, 8, 11, 12, 15] 5 0.602469 exceeds interval for top t terms
+19 3 no failure
+19 4 [0, 6, 10, 15] 6 0.500486 exceeds interval for top t terms
+19 5 [0, 5, 10, 15, 17] 7 0.150712 exceeds interval for top t terms
+19 6 [0, 3, 7, 10, 14, 15] 5 0.312765 exceeds interval for top t terms
+19 7 [0, 5, 9, 10, 12, 14, 15] 4 0.933525 exceeds interval for top t terms
+19 8 [0, 2, 4, 8, 9, 13, 15, 17] 4 1.252005 exceeds interval for top t terms
+19 9 [0, 2, 3, 5, 9, 10, 12, 14, 15] 6 0.691486 exceeds interval for top t terms

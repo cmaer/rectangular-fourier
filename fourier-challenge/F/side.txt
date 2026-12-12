@@ -1,0 +1,10 @@
+mistake n,max(bits/cost),witness 1 None
+mistake n,max(bits/cost),witness 2 (2.0, 7, (4, 4, 4, 4))
+mistake n,max(bits/cost),witness 3 (2.955889582251599, 127, (36, 4, 4, 4, 4, 4, 4, 4))
+Galois 4 smallest |det| products ratio bounds squared 0.8718744232732535 0.871874423273279
+seed,log-weight error (r,mean abs,max abs) 1 [(6, 0.0, 0.0), (10, 0.0, 0.0), (14, 0.0, 0.0)]
+seed,log-weight error (r,mean abs,max abs) 3 [(6, 0.98438, 5.0), (10, 0.99902, 9.0), (14, 0.99994, 13.0)]
+seed,log-weight error (r,mean abs,max abs) 5 [(6, 0.96875, 4.0), (10, 0.99805, 8.0), (14, 0.99988, 12.0)]
+seed,log-weight error (r,mean abs,max abs) 7 [(6, 0.57188, 1.58496), (10, 0.57143, 1.58496), (14, 0.57143, 1.58496)]
+seed,log-weight error (r,mean abs,max abs) 19 [(6, 0.74881, 1.58496), (10, 0.74663, 1.58496), (14, 0.74662, 1.58496)]
+seed,log-weight error (r,mean abs,max abs) 171 [(6, 0.93385, 2.32193), (10, 0.92933, 2.32193), (14, 0.92931, 2.32193)]

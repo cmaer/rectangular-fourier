@@ -1,0 +1,151 @@
+% Optional self-contained section. Requires amsmath, amssymb.
+\section{A two-set inequality at low density}
+\label{sec:twosetlinear}
+For this section let $I_s=\{0,\ldots,s-1\}$, $\zeta=\exp(2\pi i/p)$,
+$M=(\zeta^{ab})_{a\in A,b\in B}$, and $Q(A,B)=e_2(MM^*)$.
+We allow equal set sizes in the induction.
+
+\medskip
+\noindent\textbf{Theorem.}
+Suppose $p$ is prime, $2\le m=|A|\le n=|B|$, and $\delta=mn/p\le10^{-5}$.
+Then $Q(A,B)\ge Q(I_m,I_n)$, with equality exactly when
+$A=x+u I_m$ and $B=y+u^{-1}I_n$ for a nonzero scalar $u$.
+\medskip
+
+\noindent\textit{Proof.}
+Write $c(z)=|1-\zeta^z|$ and $|z|_p$ for the absolute value of the centered
+representative. By Cauchy--Binet,
+\[
+ Q(A,B)=\sum_{\{a,a'\}\subset A}\sum_{\{b,b'\}\subset B}
+ c((a-a')(b-b'))^2,
+\]
+where both sums run over unordered pairs of distinct elements.
+This is invariant under translations and reciprocal dilations.
+For $m=2$, normalize $A$ to $\{0,1\}$. Then
+$Q=n^2-|\sum_{b\in B}\zeta^b|^2$.
+Project a maximizing sum, which is nonzero by the interval example, onto its
+own direction. Its summands must have the $n$ largest projections, since a
+swap improving that projection increases the modulus. These are consecutive
+vertices of the regular polygon, including either resolution of an endpoint tie.
+
+\smallskip
+\noindent\textit{Deletion.}
+Induct on $m+n$, transposing as needed. Suppose $m\ge3$ and
+$Q(A,B)\le Q(I_m,I_n)$. Let
+$S(U)=\sum_{\{x,y\}\subset U}(x-y)^2$ for integer sets and
+$S_s=S(I_s)=s^2(s^2-1)/12$.
+For each $a\in A$, deleting $a$ reduces $\delta$. By induction and
+$c(z)\le 2\pi|z|/p$ for integer $z$,
+\begin{align*}
+ Q_a&:=Q(A,B)-Q(A\setminus\{a\},B)\\
+ &\le Q(I_m,I_n)-Q(I_{m-1},I_n)
+ \le \frac{4\pi^2}{p^2}\frac{(m-1)m(2m-1)}6 S_n
+ \le \frac{\pi^2m^3 n^4}{9p^2}.
+\end{align*}
+The same bound with sizes exchanged holds for every column. Set
+\[
+ L_B(d)^2=1-\left|n^{-1}\sum_{b\in B}\zeta^{db}\right|^2
+ =\frac1{2n^2}\sum_{b,b'\in B}c(d(b-b'))^2.
+\]
+Thus $L_B$ is even and subadditive by the chord and Euclidean triangle inequalities.
+Since $\sum_{x\in A}L_B(a-x)^2=Q_a/n^2\le (\pi^2/9)m\delta^2$,
+average $L_B(a-a')\le L_B(a-x)+L_B(a'-x)$ over $x\in A$
+and use Cauchy--Schwarz. With the symmetric estimate this gives
+\begin{equation}\label{eq:twosetmetric}
+ L_B(d)\le 2\pi\delta/3\quad(d\in D=A-A),\qquad
+ L_A(e)\le 2\pi\delta/3\quad(e\in B-B).
+\end{equation}
+
+\noindent\textit{A short progression.}
+Write $jD$ for the $j$-fold sumset. For $1\le j\le1024$ let
+$h=j\lfloor \sqrt3/(2\pi\delta j)\rfloor$.
+Then $.265<h\delta\le\sqrt3/(2\pi)$, hence $L_B\le 1/\sqrt3$ on $hD$.
+By Parseval, $\sum_d(1-L_B(d)^2)=p/n$, so $|hD|\le 3p/(2n)<p$.
+Iterated Cauchy--Davenport on $h/j$ copies of $jD$ yields
+\[
+ |jD|\le 1+j|hD|/h<1+5.67jm.
+\]
+Some power of two $2\le k\le512$ therefore satisfies
+$|2kD|\le2.4|kD|-3$. Otherwise, subtract the fixed point $15/7$
+of $x\mapsto 2.4x-3$ and iterate nine times to obtain
+\[
+ |1024D|-15/7>2.4^9(4m-3-15/7)>5.89\cdot1024m,
+\]
+a contradiction, since $|2D|\ge4m-3$ and $m\ge3$.
+
+For $X=kD$ we have $|X|<1+5.67\cdot512m<p/35$.
+Freiman's $2.4$ theorem (as stated in T.~Schoen, \emph{Multiple set addition in
+$\mathbb Z_p$}, Integers 3 (2003), A17, Theorem~1)
+places $X$ in a progression of length
+$\ell\le1.4|X|-2<9km$. Dilate $A$ and reciprocally dilate $B$
+so the progression has step one. Since $0\in X$, all centered representatives
+of $X$ have absolute value $<\ell$. For any $d\in D$ the multiples
+$0,d,\ldots,kd$ belong to $X$. Their successive centered representatives
+differ by the centered representative of $d$ since $2\ell<p/2$.
+Thus $|d|_p<9m$. Lifting relative to a fixed origin in $A$ gives an integer set
+of diameter $<9m$, since $18m<p/2$.
+
+Set $T=\lceil 3km/4\rceil$. Since $|X|\ge k(2m-2)+1$,
+$2|X|-\ell\ge .6|X|+2>T$.
+For $1\le s\le T$ the sets $X$ and $X+s$ lie in an interval of length
+$\ell+s<2|X|$ and must intersect. Hence $s\in X-X=2kD$ and
+$L_B(s)\le (4\pi/3)k\delta<5k\delta$.
+
+\smallskip
+\noindent\textit{A large subset of $B$.}
+For $t\ge1$ and distance $\|y\|$ to the nearest integer, we have
+\begin{equation}\label{eq:twosetsine}
+ J_t(y):=t^{-1}\sum_{s=1}^t\sin^2(\pi sy)
+ \ge \frac4{81}\min\{1,t^2\|y\|^2\}.
+\end{equation}
+For $t=1$ this is immediate. For $t\ge2$ and $\|y\|\le1/t$ retain
+the first $\lfloor t/2\rfloor\ge t/3$ terms and use
+$|\sin(\pi sy)|\ge2s\|y\|$. Otherwise the geometric sum has modulus
+at most $1/(2\|y\|)\le t/2$, giving $J_t\ge1/4$.
+For independent uniform $b,b'\in B$,
+\[
+ \mathbb E J_T((b-b')/p)=(2T)^{-1}\sum_{s=1}^T L_B(s)^2
+ \le(25/2)k^2\delta^2.
+\]
+If $|b-b'|_p>200n$ then $T|b-b'|_p/p>150k\delta$,
+where $150k\delta\le .768$. By \eqref{eq:twosetsine} the exceptional fraction
+is at most $(25/2)(81/4)/150^2=.01125$. Fixing a suitable $b'$ gives
+$B_0\subseteq B$ of size $n_0\ge.988n$ in an interval of diameter $\le400n$.
+
+\smallskip
+\noindent\textit{Rigidity.}
+Products of differences in the lifts of $A$ and $B_0$ have size
+at most $3600mn\le.036p$. For $|x|\le.036$ the cubic Taylor bound gives
+$\sin(\pi|x|)\ge .997\pi|x|$. Thus
+\[
+ .997^2\frac{4\pi^2}{p^2}S(A)S(B_0)\le Q(A,B)
+ \le \frac{4\pi^2}{p^2}S_m S_n.
+\]
+Sorted integer gaps give $S(B_0)\ge S_{n_0}\ge .949S_n$, since
+$S_{n_0}/S_n=q^2(q^2-(1-q^2)/(n^2-1))$ with $q=n_0/n\ge.988$ and $n\ge3$.
+Hence $S(A)\le1.065 S_m$.
+Writing the increasing lifts as $x_i$ and $g_i=x_{i+1}-x_i-1$,
+expansion and deletion of nonnegative quadratic terms give
+\[
+ .065 S_m\ge S(A)-S_m\ge m\sum_{i=1}^{m-1}i(m-i)g_i.
+\]
+Trim $\lfloor m/8\rfloor$ elements at each end. Each remaining interior
+index has $i(m-i)\ge7m^2/64$, so the remaining excess gaps sum to
+at most $.065 S_m\cdot64/(7m^3)<.05m$.
+The trimmed set of size $s\ge3m/4$ lies in an interval of length $\le s+.05m$.
+For each $1\le d\le t=\lfloor m/2\rfloor$ it meets its translate by $d$
+in at least $s-.05m-d\ge m/5$ points.
+
+For every $e\in B-B$ these multiplicities, \eqref{eq:twosetmetric}
+and \eqref{eq:twosetsine} give
+\[
+ (2\pi\delta/3)^2\ge L_A(e)^2\ge\frac{4t}{5m}J_t(e/p)
+ \ge\frac{16}{1215}\min\{1,t^2|e|_p^2/p^2\}.
+\]
+Thus $t|e|_p/p\le19\delta$, implying $|e|_p\le57n$.
+Lift $B$ relative to one origin, giving diameter $\le57n$ since $114n<p/2$.
+Now the product of the diameters is at most $513mn<p/2$. In sorted order
+every gap dominates its index difference. The chord is strictly increasing
+up to $p/2$, giving the comparison term by term. Equality requires all
+successive gaps to be one in both lifts. Undoing the reciprocal dilation
+gives the stated characterization.\hfill$\square$

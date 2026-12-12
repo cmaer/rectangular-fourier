@@ -1,0 +1,10 @@
+Rounded root cross-checks 4222
+holdout 1897983
+extra 64454036
+Optimized scan pairs 2046166204
+Orbit total and ties 5 2 2
+Orbit total and ties 13 132 6
+Orbit total and ties 17 1430 2
+Orbit total and ties 29 2674440 6
+Orbit total and ties 37 477638700 2
+Structured rows, tuples and ties 108 810816 118
